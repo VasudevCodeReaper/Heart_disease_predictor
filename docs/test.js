@@ -1,0 +1,2 @@
+// Made by measure.py: how the five models did on 184 patients they had never seen. Do not edit.
+const TEST = {"sick": 107, "healthy": 77, "mistakes": {"Logistic regression": {"missed": 17, "alarms": 9}, "Random forest": {"missed": 16, "alarms": 11}, "SVM": {"missed": 15, "alarms": 10}, "XGBoost": {"missed": 13, "alarms": 9}, "All four together": {"missed": 15, "alarms": 10}}, "agreed": [149, 165], "split": [10, 19]};

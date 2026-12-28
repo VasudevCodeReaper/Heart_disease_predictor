@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Five models, one heart</title>
+  <meta name="description" content="Five trained models look at the same patient, and an ECG strip shows what they see. Runs in your browser.">
+  <meta name="theme-color" content="#fffaf8">
+  <meta property="og:title" content="Five models, one heart">
+  <meta property="og:description" content="Five trained models look at the same patient, and an ECG strip shows what they see.">
+  <meta property="og:image" content="https://vasudevcodereaper.github.io/Heart_disease_predictor/img/page.png">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d7263d'/><path d='M3 18h7l2-3 2 3 2-12 3 20 2-8h8' fill='none' stroke='white' stroke-width='2.4' stroke-linejoin='round'/></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <span>Heart Disease Predictor</span>
+    <a href="https://github.com/VasudevCodeReaper/Heart_disease_predictor">Code on GitHub</a>
+  </header>
+
+  <main>
+    <section class="top">
+      <div class="title">
+        <h1>Five models, one heart</h1>
+        <p>Set a patient's values. All five answer at once, and the ECG below is drawn from the same numbers.</p>
+        <p class="examples"><button id="low">Show a low risk</button><button id="high">Show a high risk</button></p>
+      </div>
+      <div class="answer">
+        <p class="number"><span id="number">0</span><small>%</small></p>
+        <div class="models">
+          <p>Chance of heart disease</p>
+          <fieldset id="models"><legend class="hidden">Whose answer is shown big</legend></fieldset>
+          <p id="verdict"></p>
+        </div>
+      </div>
+      <p class="hidden" id="spoken" role="status"></p>
+    </section>
+
+    <section class="strip">
+      <canvas id="strip" aria-label="An ECG drawn from the inputs, at rest and at peak exercise"></canvas>
+      <p class="rest">At rest</p>
+      <p class="peak" id="peak"></p>
+      <p class="now" id="now" aria-hidden="true"></p>
+      <p class="paper"><span>1 small square = 0.04 s and 0.1 mV.</span> Drawn from the inputs, not a recording.</p>
+    </section>
+
+    <form id="form"></form>
+    <p class="key">The bars show how far each value pulls the answer <b class="down">down</b> or <b class="up">up</b>, compared with the average patient.</p>
+
+    <section class="test">
+      <div>
+        <h2>184 patients they had never seen</h2>
+        <p id="summary"></p>
+      </div>
+      <table id="test">
+        <thead><tr><th>Model</th><th>Right</th><th id="sick"></th><th id="healthy"></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p><b>A student project, not a medical device.</b> The models learned from 734 patients of heart clinics, so even “no pain” raises the answer here. If you worry about your heart, ask a doctor.</p>
+    <p>Nothing you enter leaves this page. <a href="https://vasudevcodereaper.github.io">Vasudev Varshney</a></p>
+  </footer>
+
+  <script src="trained.js"></script>
+  <script src="test.js"></script>
+  <script src="predict.js"></script>
+  <script src="ecg.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
